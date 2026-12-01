@@ -234,6 +234,13 @@ Notes:
 
 		ENABLE_UPSTREAM_RKNPU = "1"
 
+	in the configuration (e.g. conf/local.conf). It only takes effect on
+	machines whose MACHINE_FEATURES contain "rknpu", which the RK3588(S)
+	include sets, so it is safe to set for a multi-machine build. A board
+	whose Device Tree does not declare the NPU can opt out with:
+
+		MACHINE_FEATURES:remove = "rknpu"
+
 	This requires a kernel driver (CONFIG_DRM_ACCEL_ROCKET, v6.18+) and
 	RKNN Device Tree nodes
 	(e.g. https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=640366d644b1e282771a09c72be37162b6eda438).
