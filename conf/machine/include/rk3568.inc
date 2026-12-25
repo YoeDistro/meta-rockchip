@@ -2,7 +2,7 @@ SOC_FAMILY = "rk3568"
 
 DEFAULTTUNE ?= "cortexa55"
 
-ROCKCHIP_CLOSED_TPL ?= "1"
+ROCKCHIP_CLOSED_TPL ?= True
 
 require conf/machine/include/soc-family.inc
 require conf/machine/include/rockchip-defaults.inc
@@ -20,4 +20,4 @@ UBOOT_ENTRYPOINT ?= "0x06000000"
 TFA_PLATFORM = "rk3568"
 TFA_BUILD_TARGET = "bl31"
 
-ENABLE_STATELESS_VPU_GST ?= "1"
+ENABLE_STATELESS_VPU_GST ?= True

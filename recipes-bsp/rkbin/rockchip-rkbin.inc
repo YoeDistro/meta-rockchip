@@ -22,7 +22,7 @@ do_install() {
 }
 
 PACKAGES = "${PN}"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 RKBIN_BINDIR:rk3308 ?= "bin/rk33/"
 RKBIN_BINDIR:rk3566 ?= "bin/rk35/"

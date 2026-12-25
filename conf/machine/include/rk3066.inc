@@ -2,7 +2,7 @@
 # Released under the MIT license (see COPYING.MIT for the terms)
 
 SOC_FAMILY = "rk3066"
-RK_KERNEL_FITIMAGE ?= "False"
+RK_KERNEL_FITIMAGE ?= False
 
 require conf/machine/include/soc-family.inc
 require conf/machine/include/rockchip-defaults.inc
@@ -12,4 +12,4 @@ SERIAL_CONSOLES = "115200;ttyS2"
 
 KBUILD_DEFCONFIG = "multi_v7_defconfig"
 
-ENABLE_STATELESS_VPU_GST ?= "1"
+ENABLE_STATELESS_VPU_GST ?= True

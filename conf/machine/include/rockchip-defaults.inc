@@ -1,17 +1,17 @@
 # meta-rockchip default settings
-MACHINEOVERRIDES =. "${@bb.utils.contains('ROCKCHIP_CLOSED_TPL', '1', 'closed-tpl:', '', d)}"
+MACHINEOVERRIDES =. "${@'closed-tpl:' if d.getBool('ROCKCHIP_CLOSED_TPL') else ''}"
 MACHINEOVERRIDES =. "rockchip:"
 # 'rknpu' marks an NPU supported by the upstream Rocket driver
 MACHINEOVERRIDES .= "${@bb.utils.contains('MACHINE_FEATURES', 'rknpu', ':rknpu', '', d)}"
 
 # kernel
 # RK_KERNEL_FITIMAGE needs to be set before the next "require ..."
-RK_KERNEL_FITIMAGE ?= "True"
+RK_KERNEL_FITIMAGE ?= True
 PREFERRED_PROVIDER_virtual/kernel ?= "linux-yocto"
 KCONFIG_MODE ?= "alldefconfig"
 MACHINE_ESSENTIAL_EXTRA_RDEPENDS_KERNEL = "kernel-devicetree"
 MACHINE_ESSENTIAL_EXTRA_RDEPENDS += "${MACHINE_ESSENTIAL_EXTRA_RDEPENDS_KERNEL}"
-require ${@ 'conf/machine/include/rockchip-fitimage.inc' if bb.utils.to_boolean(d.getVar('RK_KERNEL_FITIMAGE')) else ''}
+require ${@ 'conf/machine/include/rockchip-fitimage.inc' if d.getBool('RK_KERNEL_FITIMAGE') else ''}
 KERNEL_IMAGETYPE ?= "zImage"
 
 # xserver

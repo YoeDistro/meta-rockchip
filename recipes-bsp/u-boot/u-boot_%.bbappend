@@ -37,7 +37,7 @@ rk_generate_env() {
 	echo "/dev/disk/by-partlabel/uboot_env 0x0000 ${UBOOT_ENV_SIZE}" > ${UNPACKDIR}/fw_env.config
 
 	# convert text-based environment to binary suitable for image
-	if [ "${@bb.utils.to_boolean(d.getVar('RK_IMAGE_INCLUDES_UBOOT_ENV'), False)}" = "True" ]; then
+	if [ "${@d.getBool('RK_IMAGE_INCLUDES_UBOOT_ENV')}" = "True" ]; then
 		if [ ! -f ${B}/u-boot-initial-env ]; then
 			echo "initial, text-formatted U-Boot environment file \"${B}/u-boot-initial-env\" not found"
 			return 1
@@ -48,7 +48,7 @@ rk_generate_env() {
 do_compile[postfuncs] += "${@'rk_generate_env' if 'rk-u-boot-env' in d.getVar('MACHINEOVERRIDES').split(':') else 'rk_no_env'}"
 
 do_deploy:append:rk-u-boot-env() {
-	if [ -f ${B}/u-boot.env -a "${@bb.utils.to_boolean(d.getVar('RK_IMAGE_INCLUDES_UBOOT_ENV'),False)}" = "True" ]; then
+	if [ -f ${B}/u-boot.env -a "${@d.getBool('RK_IMAGE_INCLUDES_UBOOT_ENV')}" = "True" ]; then
 		install -d ${DEPLOYDIR}
 		install -m 0644 ${B}/u-boot.env ${DEPLOYDIR}
 	fi

@@ -25,7 +25,7 @@ do_install() {
 }
 
 PACKAGES = "${PN}"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 do_deploy:rk3308() {
 	# Prebuilt TF-A

@@ -25,29 +25,29 @@ DDRBIN_TOOL_SOC:rk3588s ?= "rk3588"
 
 # The following is only required if DDR bin blob needs to be modified
 # (e.g. different UART controller, UART mux, or baudrate)
-# RKBIN_DDR_RECONFIGURE = "1" if it needs to be modified, all below logic needs to
-# depend on that value be 1, and not run if 0.
-RKBIN_DDR_RECONFIGURE ?= "0"
+# RKBIN_DDR_RECONFIGURE = True if it needs to be modified, all below logic needs to
+# depend on that value being True, and not run if False.
+RKBIN_DDR_RECONFIGURE ?= False
 
 # The tool (ddrbin_tool.py) for modifying the DDR bin is from rockchip-rkbin-native...
-DEPENDS += "${@'rockchip-rkbin-native' if d.getVar('RKBIN_DDR_RECONFIGURE') == '1' else ''}"
+DEPENDS += "${@'rockchip-rkbin-native' if d.getBool('RKBIN_DDR_RECONFIGURE') else ''}"
 
 # ... and it expects a file as input, which is named ddrbin_param.txt in the tree.
-SRC_URI += "${@'file://ddrbin_param.txt' if d.getVar('RKBIN_DDR_RECONFIGURE') == '1' else ''}"
+SRC_URI += "${@'file://ddrbin_param.txt' if d.getBool('RKBIN_DDR_RECONFIGURE') else ''}"
 
 python __anonymous() {
     # Because rockchip-rkbin.inc inherits bin_package and we need to run some step before
     # the install task re-enable do_configure task.
     # We could use
-    #  do_configure[noexec] = "${@'0' if d.getVar('RKBIN_DDR_RECONFIGURE') == '1' else '1'}"
+    #  do_configure[noexec] = "${@'False' if d.getBool('RKBIN_DDR_RECONFIGURE') else 'True'}"
     # but this spams the console with deprecation warnings, see
     # https://bugzilla.yoctoproject.org/show_bug.cgi?id=13808
-    if d.getVar('RKBIN_DDR_RECONFIGURE') == '1':
+    if d.getBool('RKBIN_DDR_RECONFIGURE'):
         d.delVarFlag("do_configure", "noexec")
 }
 
 do_configure() {
-	if [ "${RKBIN_DDR_RECONFIGURE}" = "1" ]; then
+	if [ "${RKBIN_DDR_RECONFIGURE}" = "True" ]; then
 		# ddrbin_tool.py always modifies a date in the DDR blob, based on current time.
 		# This is bad for reproducibility and hashequiv usage, so use the commit author
 		# date of the last change made to the DDR bin.

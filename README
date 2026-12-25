@@ -75,9 +75,9 @@ Notes:
 
 	If you wish to use a configuration for the DDR binary blob provided in
 	rockchip-rkbin-ddr recipe that differs from the default, you can set the
-	RKBIN_DDR_RECONFIGURE variable to 1 for your machine, e.g.:
+	RKBIN_DDR_RECONFIGURE variable to True for your machine, e.g.:
 
-		RKBIN_DDR_RECONFIGURE:my-machine = "1"
+		RKBIN_DDR_RECONFIGURE:my-machine = True
 
 	You will need to provide your custom ddrbin_param.txt via your bbappend, e.g.
 	your ddrbin_param in
@@ -108,7 +108,7 @@ Notes:
 	If, however, the user would prefer to use the latest binary ddr
 	initializer from rkbin, simply set:
 
-		RKBIN_RK3308_LATEST = "1"
+		RKBIN_RK3308_LATEST = True
 	
 	in the configuration (e.g. conf/local.conf).
 
@@ -134,7 +134,7 @@ Notes:
 	- enable 'systemd' as your init system
 	- add the meta-rauc layer to your build (with the corresponding branch)
 	- add 'rauc' to your DISTRO_FEATURES
-	- enable RK_RAUC_DEMO in your config
+	- set RK_RAUC_DEMO = True in your config
 
 	If you wish to implement your own RAUC update without using the example from
 	this layer, perform the same steps as above except for the step enabling
@@ -166,7 +166,7 @@ Notes:
 	making use of this mechanism. To enable the demo included in this layer
 	RAUC must be enabled, then also enable:
 
-		RK_OVERLAY_DEMO
+		RK_OVERLAY_DEMO = True
 
 	This demo includes overlays for both the /etc and /home directories.
 	With these overlays in place, you can change a user's password, or add
@@ -202,7 +202,7 @@ Notes:
 
 	If you wish to NOT build those plugins anymore, you can set
 
-		ENABLE_STATELESS_VPU_GST = "0"
+		ENABLE_STATELESS_VPU_GST = False
 
 	in any appropriate conf file (or in a
 	gstreamer1.0-plugins-bad_%.bbappend in your own layer).
@@ -216,8 +216,9 @@ Notes:
 
 	When generating an image, the BSP code needs to know whether or not to
 	package the kernel pieces as a fitImage or not. By default it is assumed
-	most MACHINEs will use the fitImage format. Otherwise disable the
-	RK_KERNEL_FITIMAGE variable boolean to indicate otherwise.
+	most MACHINEs will use the fitImage format. Otherwise set:
+
+		RK_KERNEL_FITIMAGE = False
 
 	NOTE: this variable must be set before any include/require in the
 	      machine configuration file
@@ -232,7 +233,7 @@ Notes:
 	This NPU is an AI hardware-accelerator. You can enable its support by
 	setting:
 
-		ENABLE_UPSTREAM_RKNPU = "1"
+		ENABLE_UPSTREAM_RKNPU = True
 
 	in the configuration (e.g. conf/local.conf). It only takes effect on
 	machines whose MACHINE_FEATURES contain "rknpu", which the RK3588(S)
@@ -260,7 +261,7 @@ U-Boot Environment:
 	If enabled, to additionally have the U-Boot environment generated and
 	stored in the image, also enable the following variable (default: off):
 
-		RK_IMAGE_INCLUDES_UBOOT_ENV
+		RK_IMAGE_INCLUDES_UBOOT_ENV = True
 
 	The script:
 

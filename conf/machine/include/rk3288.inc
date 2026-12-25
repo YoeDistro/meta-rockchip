@@ -2,7 +2,7 @@
 # Released under the MIT license (see COPYING.MIT for the terms)
 
 SOC_FAMILY = "rk3288"
-RK_KERNEL_FITIMAGE ?= "False"
+RK_KERNEL_FITIMAGE ?= False
 
 require conf/machine/include/soc-family.inc
 require conf/machine/include/rockchip-defaults.inc
@@ -15,4 +15,4 @@ KBUILD_DEFCONFIG ?= "multi_v7_defconfig"
 # Set UBOOT_SUFFIX to "itb" if you are going to use OP-TEE
 UBOOT_SUFFIX ?= "img"
 
-ENABLE_STATELESS_VPU_GST ?= "1"
+ENABLE_STATELESS_VPU_GST ?= True

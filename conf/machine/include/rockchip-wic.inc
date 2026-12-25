@@ -17,10 +17,10 @@ WKS_FILE_DEPENDS ?= " \
 	virtual/bootloader \
 	"
 
-RK_IMAGE_INCLUDES_UBOOT_ENV ?= "no"
+RK_IMAGE_INCLUDES_UBOOT_ENV ?= False
 RK_UBOOT_ENV = " "
 RK_UBOOT_ENV:rk-u-boot-env = "${@ '--source rawcopy --sourceparams=file=u-boot.env' \
-	if bb.utils.to_boolean(d.getVar('RK_IMAGE_INCLUDES_UBOOT_ENV'), False) else ' '}"
+	if d.getBool('RK_IMAGE_INCLUDES_UBOOT_ENV') else ' '}"
 
 WICVARS:append = " \
 	RK_UBOOT_ENV \
